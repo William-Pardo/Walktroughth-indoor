@@ -1,0 +1,351 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Walkthrough 360</title>
+
+  <link rel="stylesheet" href="pannellum/pannellum.css" />
+
+  <style>
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #000;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    #panorama {
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 18px;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(6px);
+      box-sizing: border-box;
+    }
+
+    .topbar-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .topbar button {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 8px 14px;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .topbar button:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .bottombar {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      z-index: 10;
+      transform: translateX(-50%);
+      padding: 10px 16px;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.45);
+      border-radius: 999px;
+      font-size: 14px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-title">Walkthrough 360 — Cántalo Fútbol Fest</div>
+    <div class="topbar-actions">
+      <button id="homeButton" type="button">Inicio</button>
+      <button id="fullscreenButton" type="button">Pantalla completa</button>
+    </div>
+  </div>
+
+  <div id="panorama"></div>
+
+  <div class="bottombar">Usa el mouse para mirar alrededor. Haz clic en los puntos para avanzar.</div>
+
+  <script src="pannellum/pannellum.js"></script>
+  <script>
+    const viewer = pannellum.viewer('panorama', {
+      default: {
+        firstScene: 's01_portal',
+        sceneFadeDuration: 800,
+        autoLoad: true,
+        yaw: 0,
+        hfov: 100
+      },
+      hotSpotDebug: false,
+      scenes: {
+        s01_portal: {
+          title: 'Portal de Ingreso',
+          type: 'equirectangular',
+          panorama: 'Render/Render Indoor/Render S01 Portal.png',
+          yaw: 0,
+          hfov: 100,
+          autoLoad: true,
+          hotSpots: [
+            { pitch: -4, yaw: 10, type: 'scene', text: 'Entrar', sceneId: 's02_transicion_tunel' }
+          ]
+        },
+        s02_transicion_tunel: {
+          title: 'TransiciÃƒÂ³n al TÃƒÂºnel',
+          type: 'equirectangular',
+          panorama: 'Render/Render Indoor/Render S02 Transicion Tunel.png',
+          yaw: 0,
+          hfov: 100,
+          autoLoad: true,
+          hotSpots: [
+            { pitch: -4, yaw: 15, type: 'scene', text: 'Entrar al TÃºnel', sceneId: 's03_tunel' },
+            { pitch: -4, yaw: -165, type: 'scene', text: 'Volver al Portal', sceneId: 's01_portal' }
+          ]
+        },
+        s03_tunel: {
+          title: 'TÃƒÂºnel de Ingreso',
+          type: 'equirectangular',
+          panorama: 'Render/Render Indoor/Render S03 Tunel.png',
+          yaw: 0,
+          hfov: 100,
+          autoLoad: true,
+          hotSpots: [
+            { pitch: -4, yaw: 15, type: 'scene', text: 'Continuar', sceneId: 's04_photo' },
+            { pitch: -4, yaw: -165, type: 'scene', text: 'Volver', sceneId: 's02_transicion_tunel' },
+            { pitch: -3, yaw: 115, type: 'scene', text: 'Ir a Plaza', sceneId: 's05_plaza' }
+          ]
+        },
+        s04_photo: {
+          title: 'Photo Opportunity',
+          type: 'equirectangular',
+          panorama: 'Render/Render Indoor/Render S04 Photo Oportunities.png',
+          yaw: 0,
+          hfov: 100,
+          autoLoad: true,
+          hotSpots: [
+            { pitch: -4, yaw: 15, type: 'scene', text: 'Ir a Plaza', sceneId: 's05_plaza' },
+            { pitch: -4, yaw: -165, type: 'scene', text: 'Volver al TÃºnel', sceneId: 's03_tunel' }
+          ]
+        },
+        s05_plaza: {
+          title: 'Plaza Central',
+          type: 'equirectangular',
+          panorama: 'Render/Render Indoor/Render S05 Plaza Central.png',
+          yaw: 0,
+          hfov: 100,
+          autoLoad: true,
+          hotSpots: [
+            { pitch: -5, yaw: 10, type: 'scene', text: 'Atajadas', sceneId: 's06_activacion_atajadas' },
+            { pitch: -4, yaw: 45, type: 'scene', text: 'Cabezazos', sceneId: 's07_activacion_cabezazos' },
+            { pitch: -4, yaw: 80, type: 'scene', text: 'Canta Gol', sceneId: 's08_activacion_canta_gol' },
+            { pitch: -4, yaw: 115, type: 'scene', text: 'Gaming', sceneId: 's09_activacion_games' },
+            { pitch: -4, yaw: 150, type: 'scene', text: 'Pasegol', sceneId: 's10_activacion_pasegol' },
+            { pitch: -3, yaw: -35, type: 'scene', text: 'Stands', sceneId: 's15_stands' },
+            { pitch: -3, yaw: -75, type: 'scene', text: 'Escenario', sceneId: 's16_tarima' },
+            { pitch: -3, yaw: -115, type: 'scene', text: 'Zona VIP', sceneId: 's18_transicion_vip_plaza' },
+            { pitch: -4, yaw: -155, type: 'scene', text: 'Salida', sceneId: 's19_salida' }
+          ]
+        },
+        s06_activacion_atajadas: {
+          title: 'Atajadas',
+          type: 'equirectangular',
+          panorama: 'Render/Render Indoor/Render S05 Activacion Atajadas.png',
+          yaw: 0,
+          hfov: 100,
+          autoLoad: true,
+          hotSpots: [
+            { pitch: -4, yaw: -165, type: 'scene', text: 'Volver a Plaza', sceneId: 's05_plaza' }
+          ]
+        },
+        s07_activacion_cabezazos: {
+          title: 'Cabezazos',
+          type: 'equirectangular',
+          panorama: 'Render/Render Indoor/Render S05 Activacion Cabezasos.png',
+          yaw: 0,
+          hfov: 100,
+          autoLoad: true,
+          hotSpots: [
+            { pitch: -4, yaw: 15, type: 'scene', text: 'Ir al TÃºnel', sceneId: 's03_tunel' },
+            { pitch: -4, yaw: -165, type: 'scene', text: 'Volver a Plaza', sceneId: 's05_plaza' }
+          ]
+        },
+        s08_activacion_canta_gol: {
+          title: 'Canta el Gol',
+          type: 'equirectangular',
+          panorama: 'Render/Render Indoor/Render S05 Activacion Canta Gol.png',
+          yaw: 0,
+          hfov: 100,
+          autoLoad: true,
+          hotSpots: [
+            { pitch: -4, yaw: -165, type: 'scene', text: 'Volver a Plaza', sceneId: 's05_plaza' }
+          ]
+        },
+        s09_activacion_games: {
+          title: 'Zona Gaming',
+          type: 'equirectangular',
+          panorama: 'Render/Render Indoor/Render S05 Activacion Games.png',
+          yaw: 0,
+          hfov: 100,
+          autoLoad: true,
+          hotSpots: [
+            { pitch: -4, yaw: -165, type: 'scene', text: 'Volver a Plaza', sceneId: 's05_plaza' }
+          ]
+        },
+        s10_activacion_pasegol: {
+          title: 'Pasegol',
+          type: 'equirectangular',
+          panorama: 'Render/Render Indoor/Render S05 Activacion Pasegol.png',
+          yaw: 0,
+          hfov: 100,
+          autoLoad: true,
+          hotSpots: [
+            { pitch: -4, yaw: 15, type: 'scene', text: 'Continuar', sceneId: 's11_pasegol_1' },
+            { pitch: -4, yaw: -165, type: 'scene', text: 'Volver a Plaza', sceneId: 's05_plaza' }
+          ]
+        },
+        s11_pasegol_1: {
+          title: 'Pasegol Intermedio',
+          type: 'equirectangular',
+          panorama: 'Render/Render Indoor/Render S06 Pasegol.png',
+          yaw: 0,
+          hfov: 100,
+          autoLoad: true,
+          hotSpots: [
+            { pitch: -4, yaw: 15, type: 'scene', text: 'Continuar', sceneId: 's12_pasegol_2' },
+            { pitch: -4, yaw: -165, type: 'scene', text: 'Volver', sceneId: 's10_activacion_pasegol' }
+          ]
+        },
+        s12_pasegol_2: {
+          title: 'Pasegol Final',
+          type: 'equirectangular',
+          panorama: 'Render/Render Indoor/Render S07 Pasegol.png',
+          yaw: 0,
+          hfov: 100,
+          autoLoad: true,
+          hotSpots: [
+            { pitch: -4, yaw: -165, type: 'scene', text: 'Volver a Plaza', sceneId: 's05_plaza' }
+          ]
+        },
+        s15_stands: {
+          title: 'Zona de Stands',
+          type: 'equirectangular',
+          panorama: 'Render/Render Indoor/Render S11 Stands.png',
+          yaw: 0,
+          hfov: 100,
+          autoLoad: true,
+          hotSpots: [
+            { pitch: -4, yaw: -165, type: 'scene', text: 'Volver a Plaza', sceneId: 's05_plaza' }
+          ]
+        },
+        s16_tarima: {
+          title: 'Escenario Principal',
+          type: 'equirectangular',
+          panorama: 'Render/Render Indoor/Render S12 Tarima.png',
+          yaw: 0,
+          hfov: 100,
+          autoLoad: true,
+          hotSpots: [
+            { pitch: -4, yaw: -165, type: 'scene', text: 'Volver a Plaza', sceneId: 's05_plaza' }
+          ]
+        },
+        s17_vip: {
+          title: 'Zona VIP',
+          type: 'equirectangular',
+          panorama: 'Render/Render Indoor/Render S13 Zona Especial VIP.png',
+          yaw: 0,
+          hfov: 100,
+          autoLoad: true,
+          hotSpots: [
+            { pitch: -4, yaw: -165, type: 'scene', text: 'Volver', sceneId: 's18_transicion_vip_plaza' }
+          ]
+        },
+        s18_transicion_vip_plaza: {
+          title: 'Acceso Zona VIP',
+          type: 'equirectangular',
+          panorama: 'Render/Render Indoor/Render S13B TRANSICION VIP PLAZA.png',
+          yaw: 0,
+          hfov: 100,
+          autoLoad: true,
+          hotSpots: [
+            { pitch: -4, yaw: 15, type: 'scene', text: 'Zona VIP', sceneId: 's17_vip' },
+            { pitch: -4, yaw: -165, type: 'scene', text: 'Volver a Plaza', sceneId: 's05_plaza' }
+          ]
+        },
+        s19_salida: {
+          title: 'Salida',
+          type: 'equirectangular',
+          panorama: 'Render/Render Indoor/Render S15 Salida.png',
+          yaw: 0,
+          hfov: 100,
+          autoLoad: true,
+          hotSpots: [
+            { pitch: -4, yaw: -165, type: 'scene', text: 'Inicio', sceneId: 's01_portal' }
+          ]
+        }
+      }
+    });
+
+    document.getElementById('homeButton').addEventListener('click', function () {
+      viewer.loadScene('s01_portal');
+    });
+
+    document.getElementById('fullscreenButton').addEventListener('click', function () {
+      const element = document.documentElement;
+
+      if (element.requestFullscreen) {
+        element.requestFullscreen();
+      } else if (element.webkitRequestFullscreen) {
+        element.webkitRequestFullscreen();
+      } else if (element.msRequestFullscreen) {
+        element.msRequestFullscreen();
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
